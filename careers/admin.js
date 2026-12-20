@@ -12,6 +12,7 @@ async function authRequest(path, options={}) {
   return res;
 }
 function reset(){
+  document.dispatchEvent(new Event("reviewer-signout"));
   clearTimeout(timer);
   token="";
   rows=[];
