@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://lkaryohltttnkhsielte.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="common.js"></script>
+<title>Careers · Sangar Systems</title>
+<script defer src="careers.js"></script>
+</head>
+<body>
+<header><a href="../" class="brand"><img alt="" src="../logo.png" width="36" height="36">Sangar Systems</a><button class="secondary" id="track">Track application</button></header>
+<main>
+<section class="hero">
+  <div class="copy">
+    <small>CAREERS &nbsp; / &nbsp; SANGAR SYSTEMS</small>
+    <h1>Join our <em>team.</em></h1>
+    <p>Build software and support the people who use it. We welcome freshers and experienced applicants from around the world.</p>
+    <div class="tags"><span>Worldwide</span><span>Flexible work</span><span>Basic AI skills required</span></div>
+  </div>
+  <svg class="globe" aria-hidden="true" viewBox="0 0 400 280" fill="none">
+    <defs>
+      <radialGradient id="light" cx=".3" cy=".1" r=".95">
+        <stop stop-color="#135d4a"/><stop offset="1" stop-color="#090e11"/>
+      </radialGradient>
+      <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="1" fill="#35bd95" opacity=".37"/>
+      </pattern>
+      <g id="point"><circle r="12" fill="#48f1b9" opacity=".18"/><circle r="5" fill="#79ffce"/></g>
+    </defs>
+    <rect width="400" height="280" fill="url(#grid)"/>
+    <g transform="translate(208 140) rotate(-22)" stroke="#38bb95">
+      <ellipse rx="197" ry="50" stroke-dasharray="3 5"/>
+      <circle r="120" fill="url(#light)"/>
+      <g opacity=".55">
+        <ellipse rx="100" ry="120"/><ellipse rx="66" ry="120"/><ellipse rx="23" ry="120"/>
+        <path d="M-120 0H120 M-113 -40H113 M-113 40H113 M-94 -75H94 M-94 75H94 M-62 -103H62 M-62 103H62"/>
+      </g>
+      <path d="M-197 0A197 50 0 0 0 197 0" stroke="#71ebc7" stroke-width="2"/>
+      <path d="M-93 31Q-52 -154 64 -40Q136 -33 67 73" stroke="#94ffe0" stroke-width="1.6"/>
+      <use href="#point" x="-93" y="31"/><use href="#point" x="64" y="-40"/><use href="#point" x="67" y="73"/>
+      <use href="#point" x="150" y="32"/>
+    </g>
+  </svg>
+</section>
+<section aria-labelledby="positionTitle">
+  <div class="line"><h2 id="positionTitle">Explore roles</h2><div id="deadline" role="status">Checking application dates…</div></div>
+  <div id="roles"></div>
+  <noscript>Enable JavaScript to view roles and check application dates.</noscript>
+</section>
+<footer>We discuss salary after reviewing your résumé. Tell us which work arrangement suits you.<br>
+Questions or data requests? <a href="mailto:sangarsystems@gmail.com">sangarsystems@gmail.com</a></footer>
+</main>
+<dialog id="apply" aria-labelledby="jobTitle">
+  <div class="line"><h2 id="jobTitle"></h2><button class="secondary close" aria-label="Close">×</button></div>
+  <p id="detail"></p>
+  <p class="notice" id="preview" hidden>Preview only. Applications are closed. Use sample details only. Nothing will be submitted.</p>
+  <form id="application">
+    <input name="role" type="hidden">
+    <div class="pair">
+      <label>Full name<input required name="full_name" maxlength="100" autocomplete="name" pattern=".*\S.*"></label>
+      <label>Email<input required name="email" maxlength="254" autocomplete="email" type="email" pattern=".+@.+\..+"></label>
+      <label>Country and time zone<input required name="location" maxlength="120" placeholder="India, UTC+5:30" pattern=".*\S.*"></label>
+      <label>Experience<select name="experience"><option>Fresher</option><option>Under 1 year</option><option>1–3 years</option><option>Over 3 years</option></select></label>
+    </div>
+    <label>Preferred way of working<input required name="work_preference" maxlength="100" placeholder="Remote, hybrid, on-site or flexible" pattern=".*\S.*"></label>
+    <label>How would you use AI in this role and check its work?<textarea required rows="3" maxlength="1000" name="ai_answer"></textarea></label>
+    <label>Résumé · PDF up to 2 MB<input required type="file" accept=".pdf,application/pdf" name="resume"></label>
+    <input type="text" hidden name="website" tabindex="-1" autocomplete="off">
+    <p class="fine">Sangar Systems stores your application and résumé in Mumbai, India, using Supabase. Authorized reviewers use them to assess your application and contact you. Leave out identity documents, bank details and sensitive personal information. For access, correction or deletion, email <a href="mailto:sangarsystems@gmail.com">sangarsystems@gmail.com</a>.</p>
+    <label class="check"><input type="checkbox" name="privacy_version" value="v1" required>I agree to this use of my details and confirm they are accurate.</label>
+    <button>Review application →</button>
+  </form>
+  <div hidden id="review">
+    <dl id="summary"></dl>
+    <div class="line"><button class="secondary" id="edit">Edit</button><button id="submit">Submit application</button></div>
+  </div>
+  <div hidden id="receipt">
+    <h3>Application received</h3>
+    <p>Save your private reference to track your application. We’ll use your email to contact you about next steps.</p>
+    <code id="reference"></code>
+    <button id="save">Save reference</button>
+  </div>
+  <div class="error" role="alert" id="problem"></div>
+</dialog>
+<dialog id="tracker" aria-labelledby="trackTitle">
+  <div class="line"><h2 id="trackTitle">Track application</h2><button class="secondary close" aria-label="Close">×</button></div>
+  <form id="lookup">
+    <label>Private reference<input name="id" autocomplete="off" required maxlength="36" placeholder="Your 36-character application reference"></label>
+    <button>Check status</button>
+  </form>
+  <p role="status" id="result"></p>
+</dialog>
+</body>
+</html>
