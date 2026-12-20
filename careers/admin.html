@@ -11,6 +11,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Hiring admin · Sangar Systems</title>
 <script defer src="admin.js"></script>
+<script defer src="test-order.js"></script>
 </head>
 <body>
 <header><a href="../" class="brand"><img alt="" src="../logo.png" width="36" height="36">Sangar Systems</a><a href="./">Careers →</a></header>
@@ -41,6 +42,16 @@
       <table><thead><tr><th>Applicant</th><th>Role</th><th>Stage</th><th>Submitted</th></tr></thead>
       <tbody id="list"></tbody></table>
     </div>
+    <footer>
+      <details>
+        <summary>Razorpay · Test mode</summary>
+        <p>Run a ₹100 test in a separate tab. Use Razorpay test details only. No real money moves and no application is created.</p>
+        <button id="payTest" type="button" class="secondary">Start ₹100 test</button>
+        <button id="recheck" type="button" hidden>Check result again</button>
+        <button id="cancelTest" type="button" hidden class="secondary">Stop test</button>
+        <p role="status" id="paymentStatus"></p>
+      </details>
+    </footer>
   </section>
 </main>
 <dialog id="candidate" aria-labelledby="name">
